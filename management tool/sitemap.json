@@ -1,0 +1,17 @@
+{
+  "desc": "AI服务工具页面索引",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "pages/index/index"
+    },
+    {
+      "action": "allow",
+      "page": "pages/report/report"
+    },
+    {
+      "action": "allow",
+      "page": "pages/admin/admin"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "AI服务工具",
+  "usingComponents": {
+    "issue-card": "/components/issue-card/issue-card"
+  }
+}

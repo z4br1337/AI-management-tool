@@ -1,0 +1,14 @@
+<view class="card issue-card">
+  <view class="header">
+    <text class="name">{{item.title}}</text>
+    <text class="status status-{{item.status}}">{{item.status}}</text>
+  </view>
+  <view class="meta">
+    <text>分类：{{item.category}}</text>
+    <text>位置：{{item.location}}</text>
+  </view>
+  <view class="desc">{{item.description}}</view>
+  <view class="images" wx:if="{{item.images && item.images.length}}">
+    <image wx:for="{{item.images}}" wx:key="*this" src="{{item}}" mode="aspectFill" class="thumb" />
+  </view>
+</view>

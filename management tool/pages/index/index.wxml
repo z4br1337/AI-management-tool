@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="hero card">
+    <view class="hero-top"><view class="badge">AI 智能治理平台</view><text class="hero-count">{{issues.length}} 条已上报</text></view>
+    <view class="hero-title">让每一个城市问题<br /><text>都有回应</text></view>
+    <view class="sub-title">拍照、定位、提交，AI 自动归类并推动问题闭环。</view>
+    <view class="actions"><button class="btn-primary mini-btn" bindtap="goReport">查看数据报表</button><button class="mini-btn outline" bindtap="goAdmin">进入管理端</button></view>
+  </view>
+
+  <view class="quick-grid"><view class="quick-card" bindtap="goReport"><text class="quick-icon">▦</text><text class="quick-title">数据洞察</text><text class="quick-sub">AI 分析问题趋势</text></view><view class="quick-card" bindtap="goAdmin"><text class="quick-icon">✓</text><text class="quick-title">处理中心</text><text class="quick-sub">查看待办与建议</text></view></view>
+
+  <view class="card form-card"><view class="section-title">提交居民反馈</view><view class="field-label">问题类型</view><view class="chips"><text wx:for="{{categories}}" wx:key="*this" class="chip {{selectedCategory === item ? 'chip-active' : ''}}" data-category="{{item}}" bindtap="onChooseCategory">{{item}}</text></view><input class="input" placeholder="用一句话描述问题" value="{{issueTitle}}" bindinput="onTitleInput" /><textarea class="textarea" placeholder="补充详细情况，有助于更快处理" value="{{issueDesc}}" bindinput="onDescInput" /><view class="location-row"><text class="pin">⌖</text><input class="location-input" placeholder="填写问题位置" value="{{location}}" bindinput="onLocationInput" /></view><button class="upload-btn" bindtap="chooseImage">＋ 添加现场图片（最多3张）</button><view class="image-list" wx:if="{{images.length}}"><image wx:for="{{images}}" wx:key="*this" src="{{item}}" mode="aspectFill" class="image-preview" /></view><button class="btn-primary submit-btn" loading="{{submitting}}" bindtap="submitIssue">提交问题并分析</button></view>
+
+  <view class="recent-head"><view><view class="section-title">最近上报</view><view class="sub-title">查看你提交的问题处理进度</view></view><text class="all-link" bindtap="goAdmin">全部记录 →</text></view>
+  <issue-card wx:for="{{issues}}" wx:key="id" item="{{item}}" /><view wx:if="{{!issues.length}}" class="empty card">暂无数据，先提交第一条问题吧。</view>
+</view>
